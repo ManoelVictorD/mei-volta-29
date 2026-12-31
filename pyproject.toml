@@ -1,0 +1,23 @@
+[project]
+name = "mei-volta-29"
+version = "1.0.0"
+description = "Conferência guiada para MEI desenquadrado pedir volta ao Simei até 29/01/2027, com faixa de receita de 2026, calendário do DAS e checklist sem pedir senha."
+requires-python = ">=3.12"
+license = {text = "MIT"}
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+omit = ["src/desktop.py", "src/api.py", "src/cli.py", "src/analise.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
