@@ -26,7 +26,7 @@ def main() -> int:
             assert not overflow, f"rolagem horizontal em {nome}"
             sem_rotulo = pagina.evaluate(
                 "[...document.querySelectorAll('input,select,textarea')]"
-                ".filter(e=>!e.id||!document.querySelector(`label[for='${e.id}']`))"
+                ".filter(e=>!e.closest('label')&&(!e.id||!document.querySelector(`label[for='${e.id}']`)))"
                 ".length")
             assert sem_rotulo == 0, f"campo sem rótulo em {nome}: {sem_rotulo}"
             titulo = pagina.title()
