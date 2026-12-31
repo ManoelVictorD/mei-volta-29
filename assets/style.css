@@ -1,3 +1,4 @@
+.assinatura-estrutura{border-radius:2px;gap:0.40rem;max-width:760px;font-size:13px}
 :root{--bg:#f6efe3;--surface:#fffaf0;--ink:#2b2118;
 --accent:#b3541e;--accent2:#1e6f5c;--linha:color-mix(in srgb,var(--ink) 18%,transparent)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
@@ -47,3 +48,5 @@ th{cursor:pointer}tbody tr{cursor:pointer}tbody tr:hover{background:var(--linha)
 .rolagem{overflow-x:auto}.vazio{font-style:italic}
 @media(max-width:640px){.barra{grid-template-columns:6rem 1fr 2.4rem}h1{font-size:2.1rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.cartao{border-radius:4px;box-shadow:none;border-top:6px solid var(--accent)} .grade{max-width:980px} h1{letter-spacing:-.02em}
+body{font-size:15px} .cartao{padding:0.90rem} .grade{gap:0.70rem;padding-top:0.50rem} h1{font-size:clamp(1.70rem,6vw,3.00rem)} .topo{padding-top:1.20rem}
