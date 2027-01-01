@@ -49,7 +49,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar navegador de teste
-        run: pip install playwright==1.66.0 axe-playwright-python==0.1.10 pillow==13.0.0 && python -m playwright install --with-deps chromium
+        run: pip install playwright==1.66.0 axe-playwright-python==0.1.10 && python -m playwright install --with-deps chromium
       - name: QA visual, acessibilidade e console
         run: python scripts/qa_visual.py
       - name: Guardar capturas
