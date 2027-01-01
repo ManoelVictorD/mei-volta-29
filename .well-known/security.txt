@@ -1,0 +1,5 @@
+Contact: mailto:victorduarterabelo@gmail.com
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: pt-BR
+Policy: https://github.com/ManoelVictorD/mei-volta-29/blob/main/SECURITY.md
+Canonical: https://manoelvictord.github.io/mei-volta-29/.well-known/security.txt

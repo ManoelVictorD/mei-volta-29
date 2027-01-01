@@ -26,8 +26,11 @@ mesma regra da interface, e roda com `python -m unittest discover -s tests`.
 
 Testes unitários e de contrato, cobertura com limiar, mutação dirigida, fuzz
 determinístico, lint, tipos, orçamento de performance, QA visual em três
-larguras com console silencioso, CodeQL, Semgrep, Gitleaks, TruffleHog, SBOM
-e Scorecard no CI. Matriz de camadas e N/A justificados em `docs/TESTES.md`.
+larguras com console silencioso, axe-core e regressão visual com baseline,
+links íntegros com injeção de falha de rede, Socket Firewall, ZAP semanal,
+uptime horário, CodeQL, Semgrep, Gitleaks, TruffleHog, SBOM e Scorecard no
+CI. Matriz de camadas em `docs/TESTES.md`, vereditos em
+`docs/AUDITORIA-ESPECIALIZADA.md` e `docs/ESPECIALISTAS.md`.
 
 ## Segurança
 
@@ -35,4 +38,4 @@ Modelo de ameaças em `THREAT-MODEL.md`, relato privado de vulnerabilidade
 habilitado e dependências vigiadas pelo Dependabot. Cybersecurity aqui é
 prática verificável, não selo decorativo.
 
-<!-- tripwire de detecção: http://canarytokens.com/terms/stuff/gshjn6kzvcakb7nfylu4aldiw/contact.php -->
+<!-- tripwire de detecção: https://canarytokens.com/terms/stuff/gshjn6kzvcakb7nfylu4aldiw/contact.php -->

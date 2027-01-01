@@ -1,0 +1,45 @@
+# Uptime da vitrine MEI Volta 29 no GitHub Pages (baseline A28):
+# check horario gratuito. Falha abre issue de alerta uma unica vez.
+# Sem action de terceiro; consta no actions.lock com lista vazia.
+name: Monitoramento (uptime)
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: uptime-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  uptime:
+    name: uptime health-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vitrine responde 200 com o prazo do pedido
+        run: |
+          html=$(curl -s --max-time 15 https://manoelvictord.github.io/mei-volta-29/)
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/mei-volta-29/)
+          echo "Pages: HTTP $code"
+          test "$code" = "200"
+          echo "$html" | grep -q "MEI Volta 29" || { echo "titulo ausente"; exit 1; }
+          echo "$html" | grep -q "29/01/2027" || { echo "prazo do pedido ausente"; exit 1; }
+      - name: security.txt ao vivo responde 200
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/mei-volta-29/.well-known/security.txt)
+          echo "security.txt: HTTP $code"
+          test "$code" = "200"
+      - name: Abrir issue de alerta se falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          titulo="Monitoramento: MEI Volta 29 fora do ar"
+          abertas=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$titulo in:title state:open" --json number --jq 'length')
+          if [ "$abertas" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "O monitoramento horario falhou. Ver o run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Checar GitHub Pages e o workflow Deploy Pages. Fechar quando o site voltar."
+          else
+            echo "Ja existe issue aberta de alerta, sem duplicar."
+          fi

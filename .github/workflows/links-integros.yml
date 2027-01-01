@@ -1,0 +1,33 @@
+# Integridade de links da vitrine (A174) e injecao de falha de rede
+# (A132): fixture de link quebrado prova o detector antes do uso.
+name: Links integros
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  links-integros:
+    name: Links integros (check-links)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Provar o detector com fixture de link quebrado
+        run: python3 scripts/check-links.py --self-test
+      - name: Conferir links internos, ancoras, imagens e externos
+        run: python3 scripts/check-links.py --retries 3
+      - name: Injecao de falha de rede (latencia, corte e timeout)
+        run: python3 scripts/falha-rede-check.py

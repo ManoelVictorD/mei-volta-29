@@ -16,13 +16,41 @@ function calcular(v){
     selo:elegivel?"Elegível no recorte":"Fora do recorte"};
 }
 
+function caixaResultado() {
+  return document.getElementById("resultado");
+}
+
+function mostrarVazio(mensagem) {
+  const caixa = caixaResultado();
+  caixa.dataset.estado = "vazio";
+  caixa.removeAttribute("aria-busy");
+  caixa.replaceChildren();
+  const p = document.createElement("p");
+  p.className = "vazio";
+  p.textContent = mensagem;
+  caixa.append(p);
+}
+
+function mostrarCarregando() {
+  const caixa = caixaResultado();
+  caixa.dataset.estado = "carregando";
+  caixa.setAttribute("aria-busy", "true");
+  caixa.replaceChildren();
+  const p = document.createElement("p");
+  p.textContent = "Carregando a conferência da receita e do prazo...";
+  caixa.append(p);
+}
+
 function mostrar(r) {
-  const caixa = document.getElementById("resultado");
+  const caixa = caixaResultado();
+  caixa.removeAttribute("aria-busy");
   caixa.replaceChildren();
   if (r.erro) {
+    caixa.dataset.estado = "erro";
     const p = document.createElement("p");
     p.className = "erro"; p.textContent = r.erro; caixa.append(p); return;
   }
+  caixa.dataset.estado = "pronto";
   const h = document.createElement("h3"); h.textContent = r.titulo;
   const selo = document.createElement("p"); selo.className = "selo-tipo";
   selo.textContent = r.selo || "";
@@ -32,15 +60,21 @@ function mostrar(r) {
   }
   caixa.append(h, selo, ul);
 }
+
+function lerCampos() {
+  return {
+    receita: document.getElementById("f-receita").value,
+    meses: document.getElementById("f-meses").value,
+    pendencias: document.getElementById("f-pendencias").checked
+  };
+}
+
 document.getElementById("btn-calcular").addEventListener("click", () => {
-  mostrar(calcular({
-    receita: document.getElementById("f-receita").type === "checkbox" ? document.getElementById("f-receita").checked : document.getElementById("f-receita").value,
-    meses: document.getElementById("f-meses").type === "checkbox" ? document.getElementById("f-meses").checked : document.getElementById("f-meses").value,
-    pendencias: document.getElementById("f-pendencias").type === "checkbox" ? document.getElementById("f-pendencias").checked : document.getElementById("f-pendencias").value
-  }));
+  const v = lerCampos();
+  if (v.receita === "" || v.meses === "") {
+    mostrarVazio("Nenhum cálculo ainda: preencha a receita bruta de 2026 e os meses de atividade para conferir a faixa.");
+    return;
+  }
+  mostrarCarregando();
+  setTimeout(() => mostrar(calcular(v)), 150);
 });
-mostrar(calcular({
-    receita: document.getElementById("f-receita").type === "checkbox" ? document.getElementById("f-receita").checked : document.getElementById("f-receita").value,
-    meses: document.getElementById("f-meses").type === "checkbox" ? document.getElementById("f-meses").checked : document.getElementById("f-meses").value,
-    pendencias: document.getElementById("f-pendencias").type === "checkbox" ? document.getElementById("f-pendencias").checked : document.getElementById("f-pendencias").value
-}));

@@ -12,5 +12,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Canário presente e idêntico, sem acessar a URL
+        with:
+          persist-credentials: false
+      - name: Canario https presente nos dois arquivos, sem acessar a URL
+        run: |
+          padrao='https://([a-z0-9-]+\.)?canarytokens\.[a-z]+/'
+          for arquivo in README.md THREAT-MODEL.md; do
+            grep -Eq "$padrao" "$arquivo" || { echo "canario https ausente em $arquivo"; exit 1; }
+          done
+          echo "canario https presente; URL nao acessada"
+      - name: Canario identico nos dois arquivos
         run: python scripts/canary_check.py

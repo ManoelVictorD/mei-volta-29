@@ -18,8 +18,28 @@ recorte. Sem servidor próprio, sem conta, sem coleta de dado pessoal.
 ## N/A justificados
 
 Autenticação, sessão e banco de dados: superfície inexistente nesta entrega
-local e estática. ZAP contra servidor público próprio: inexistente; a
-vitrine é estática e o SAST cobre o código. HIL físico: só onde o tipo pede,
+local e estática. DAST ZAP roda semanal contra a vitrine ao vivo com fail_action true. HIL físico: só onde o tipo pede,
 com roteiro e ressalva no repositório.
 
-Tripwire de detecção (nunca acessar): http://canarytokens.com/terms/stuff/gshjn6kzvcakb7nfylu4aldiw/contact.php
+Tripwire de detecção (nunca acessar): https://canarytokens.com/terms/stuff/gshjn6kzvcakb7nfylu4aldiw/contact.php
+
+## Cobertura por catalogo (A57-A64)
+
+- A57 catalogo de ameacas: vitrine estatica e nucleo Python local,
+  sem servidor proprio, conta ou banco. Linhas aplicaveis na tabela
+  acima; autenticacao e sessao sao N/A por superficie inexistente.
+- A58 entrada hostil: receita e meses validados no nucleo Python e
+  na tela; valor fora da faixa vira estado erro com recuperacao.
+- A59 injecao e XSS: sem innerHTML, texto sempre por textContent,
+  gate de contrato reprova marcacao montada com dado externo.
+- A60 segredo e credencial: gitleaks, TruffleHog verificado, secret
+  scanning e push protection; a ferramenta nunca pede senha Gov.br.
+- A61 dependencia e supply chain: zero dependencia de runtime;
+  dev pinado em requirements-dev.txt, pip-audit, Socket Firewall,
+  SBOM CycloneDX, Dependabot com cooldown e actions.lock.
+- A62 dado vencido: validade de revisao 2027-01-29 com gate de
+  frescor que falha alto ao vencer, fonte e data declaradas.
+- A63 privacidade e LGPD: calculo so no navegador, sem coleta, sem
+  envio de receita ou documento para servidor algum.
+- A64 copia e abuso: canario A49 em https plantado e conferido sem
+  acesso, CODEOWNERS A70, ZAP semanal e uptime horario com alerta.

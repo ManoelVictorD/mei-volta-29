@@ -2,3 +2,5 @@ coverage
 ruff
 mypy
 playwright==1.66.0
+axe-playwright-python==0.1.10
+pillow==13.0.0

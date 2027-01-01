@@ -49,7 +49,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar navegador de teste
-        run: pip install playwright==1.66.0 && python -m playwright install --with-deps chromium
+        run: pip install playwright==1.66.0 axe-playwright-python==0.1.10 pillow==13.0.0 && python -m playwright install --with-deps chromium
       - name: QA visual, acessibilidade e console
         run: python scripts/qa_visual.py
       - name: Guardar capturas
@@ -135,3 +135,37 @@ jobs:
           python-version: "3.12"
       - name: Drill de rollback com RTO medido
         run: python scripts/drill_rollback.py
+  socket:
+    name: Socket.dev (firewall de dependencias)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Socket Firewall (free)
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall-free
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Instalar dependencias de desenvolvimento sob o firewall
+        run: sfw pip install -r requirements-dev.txt
+  lockfile:
+    name: Verificar actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar gh actions-lock
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verificar lockfile
+        run: gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

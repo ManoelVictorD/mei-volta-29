@@ -1,1 +1,9 @@
+# Quem revisa o que neste projeto: workflows e caminhos de
+# agente/IDE sao superficie de seguranca (baseline A70).
+/.github/workflows/ @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/.github/actions/ @ManoelVictorD
 * @ManoelVictorD
