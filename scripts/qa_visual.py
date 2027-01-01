@@ -11,11 +11,11 @@ revisao visual registrada, nunca cego no CI).
 """
 import functools
 import http.server
-import struct
-import zlib
 import pathlib
+import struct
 import sys
 import threading
+import zlib
 
 from axe_playwright_python.sync_playwright import Axe
 from playwright.sync_api import sync_playwright
