@@ -7,8 +7,11 @@ tolerancia reprova e grava o diff em reports/qa-visual/. Atualizar
 baseline: python scripts/qa_visual.py --atualizar-baselines (so com
 revisao visual registrada, nunca cego no CI).
 """
+import functools
+import http.server
 import pathlib
 import sys
+import threading
 
 from axe_playwright_python.sync_playwright import Axe
 from PIL import Image, ImageChops
@@ -40,6 +43,22 @@ def main() -> int:
     BASELINES.mkdir(parents=True, exist_ok=True)
     erros = []
     axe = Axe()
+    # Servir por HTTP local: file:// gera origem nula e o axe tenta
+    # ler o CSS por XHR, o que o navegador bloqueia por CORS e suja
+    # o console. HTTP em 127.0.0.1 reproduz o ambiente publicado.
+    manipulador = functools.partial(
+        http.server.SimpleHTTPRequestHandler, directory=str(RAIZ))
+    servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), manipulador)
+    porta = servidor.server_address[1]
+    fio = threading.Thread(target=servidor.serve_forever, daemon=True)
+    fio.start()
+    try:
+        return _executar(erros, axe, atualizar, porta)
+    finally:
+        servidor.shutdown()
+
+
+def _executar(erros, axe, atualizar, porta) -> int:
     with sync_playwright() as pw:
         navegador = pw.chromium.launch()
         for nome, largura, altura in LARGURAS:
@@ -47,7 +66,7 @@ def main() -> int:
             pagina.on("console", lambda m: erros.append(m.text)
                       if m.type == "error" else None)
             pagina.on("pageerror", lambda e: erros.append(str(e)))
-            pagina.goto((RAIZ / "index.html").as_uri())
+            pagina.goto(f"http://127.0.0.1:{porta}/index.html")
             pagina.wait_for_timeout(300)
             estado = pagina.get_attribute("#resultado", "data-estado")
             assert estado == "vazio", f"estado inicial esperado vazio, veio {estado} em {nome}"
